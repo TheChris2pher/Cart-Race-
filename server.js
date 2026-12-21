@@ -8,7 +8,7 @@ http.createServer((req,res)=>{
  let code=q.get('code'),r=rooms.get(code)
  if(path==='/play'){
  res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache, no-transform','X-Accel-Buffering':'no'})
- if(!code){let m=Number(q.get('m'));if(![0,1,2].includes(m))return res.end()
+ if(!code){let m=Number(q.get('m'));if(![0,1,2,3,4,5].includes(m))return res.end()
  do{code=m+crypto.randomBytes(3).toString('hex').toUpperCase()}while(rooms.has(code))
  r={code,m,list:[],created:Date.now()};rooms.set(code,r)}
  if(!r||r.sim||r.list.length>=4)return res.end('data: {"error":"Room unavailable, full or racing"}\n\n')
@@ -21,7 +21,7 @@ http.createServer((req,res)=>{
  let p=r?.list.find(p=>p.id===req.headers['x-player'])
  if(!p||req.method!=='POST'){res.writeHead(404);return res.end()}
  if(path==='/start'&&p===r.list[0]&&!r.sim&&r.list.length>=2){r.sim=race(r.m,r.list);r.last=performance.now()}
- if(path==='/input'&&+q.get('seq')>p.seq){p.seq=+q.get('seq');p.keys=Number(q.get('keys'))&31;p.at=Date.now()}
+ if(path==='/input'&&+q.get('seq')>p.seq){p.seq=+q.get('seq');p.keys=Number(q.get('keys'))&63;p.at=Date.now()}
  res.end('ok')
 }).listen(process.env.PORT||3000,'0.0.0.0')
 setInterval(()=>{
