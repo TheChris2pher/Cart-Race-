@@ -1,5 +1,5 @@
 const http=require('node:http'),fs=require('node:fs'),crypto=require('node:crypto'),race=require('./race')
-const rooms=new Map(),files=new Map(['index.html','race.js','club.js'].map(f=>['/'+f,fs.readFileSync(__dirname+'/'+f)]))
+const rooms=new Map(),files=new Map(['index.html','race.js','club.js','fgwf-ads.js'].map(f=>['/'+f,fs.readFileSync(__dirname+'/'+f)]))
 function send(p,data){if(!p.res.destroyed&&!p.res.writableNeedDrain)p.res.write('data: '+JSON.stringify(data)+'\n\n')}
 function lobby(r){for(const [i,p] of r.list.entries())send(p,{code:r.code,id:p.id,i,names:r.list.map(p=>p.name)})}
 http.createServer((req,res)=>{

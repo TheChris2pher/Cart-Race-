@@ -49,7 +49,7 @@ function online(code){
 function show(g){
  update(g);let a=g.cars[index];if(!a.done)return
  let list=g.cars.slice().sort((a,b)=>(a.done||Infinity)-(b.done||Infinity)),place=list.indexOf(a)+1,gain=a.money+20+(place===1?10:0)
- if(!paid){paid=true;profile.cash+=gain;profile.best[m]=Math.min(profile.best[m]||Infinity,a.done);save();audio()}
+ if(!paid){paid=true;profile.cash+=gain;profile.best[m]=Math.min(profile.best[m]||Infinity,a.done);save();audio();if(window.FGWF_ADS)FGWF_ADS.breakAd('race_end')}
  touch.style.display='none';state(2)
  let end=sim||list.every(x=>x.done)
  page('<small>'+maps[m]+'</small><h1>#'+place+' <em>/ '+list.length+'</em></h1>'+list.map(x=>'<p>'+x.name+' · '+(x.done?x.done.toFixed(2)+' s':Math.ceil(courseLength-x.s)+' m left')+'</p>').join('')+'<small>+'+gain+' C · '+(m>=3?a.flips+' FLIPS · ':'')+'BEST '+profile.best[m].toFixed(2)+' S</small>'+(sim?'<button id=again>Race again</button>':'')+'<button class=alt id=back>Home</button>')
